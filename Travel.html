@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>My Travel Webpage</title>
+   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+   <style>
+      body {
+         margin: 0;
+         font-family: 'Roboto', Arial, sans-serif;
+         background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+         min-height: 100vh;
+         color: #2c3e50;
+      }
+      header {
+         padding: 2em 0 1em 0;
+         background: rgba(255,255,255,0.7);
+         box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+         text-align: center;
+         animation: fadeInDown 1s;
+      }
+      header h1 {
+         font-family: 'Montserrat', sans-serif;
+         font-size: 2.5em;
+         margin-bottom: 0.2em;
+         letter-spacing: 2px;
+         color: #34495e;
+         text-shadow: 0 2px 8px rgba(44,62,80,0.07);
+      }
+      header p {
+         color: #7f8c8d;
+         font-size: 1.2em;
+         margin-top: 0;
+         letter-spacing: 1px;
+      }
+      main {
+         max-width: 800px;
+         margin: 2em auto;
+         background: rgba(255,255,255,0.95);
+         padding: 2.5em 2em;
+         border-radius: 18px;
+         box-shadow: 0 8px 32px rgba(44,62,80,0.12);
+         animation: fadeInUp 1.2s;
+      }
+      h1 {
+         font-family: 'Montserrat', sans-serif;
+         font-size: 2em;
+         margin-top: 1.5em;
+         margin-bottom: 0.7em;
+         color: #e67e22;
+         letter-spacing: 1px;
+         position: relative;
+      }
+      h1::after {
+         content: '';
+         display: block;
+         width: 60px;
+         height: 3px;
+         background: linear-gradient(90deg, #e67e22, #f6d365);
+         margin: 0.5em auto 0 auto;
+         border-radius: 2px;
+         opacity: 0.7;
+      }
+      ul, ol {
+         margin: 1em 0 2em 1.5em;
+         padding: 0;
+         font-size: 1.08em;
+      }
+      ul li, ol li {
+         margin-bottom: 0.7em;
+         line-height: 1.7;
+         transition: background 0.2s;
+         border-radius: 6px;
+         padding: 0.3em 0.7em;
+      }
+      ul li:hover, ol li:hover {
+         background: #f6d36533;
+      }
+      ul ul, ol ul {
+         margin-top: 0.5em;
+         margin-bottom: 0.5em;
+         margin-left: 1.2em;
+         font-size: 0.98em;
+         background: #f9f9f9;
+         border-radius: 8px;
+         padding: 0.7em 1em;
+         box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+      }
+      hr {
+         border: none;
+         border-top: 2px dashed #e67e22;
+         margin: 2.5em 0;
+         opacity: 0.5;
+      }
+      .dream-destinations {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+         gap: 2em;
+         margin-top: 2em;
+      }
+      .destination-card {
+         background: linear-gradient(120deg, #fda085 0%, #f6d365 100%);
+         border-radius: 14px;
+         box-shadow: 0 4px 16px rgba(44,62,80,0.09);
+         padding: 1.5em 1em 1em 1em;
+         text-align: center;
+         transition: transform 0.2s, box-shadow 0.2s;
+         animation: popIn 0.8s;
+      }
+      .destination-card:hover {
+         transform: translateY(-8px) scale(1.04);
+         box-shadow: 0 12px 32px rgba(44,62,80,0.18);
+      }
+      .destination-card h2, .destination-card h3 {
+         font-family: 'Montserrat', sans-serif;
+         color: #34495e;
+         margin-bottom: 0.7em;
+         font-size: 1.3em;
+         letter-spacing: 1px;
+      }
+      .destination-card ul {
+         margin: 0.5em 0 0 0;
+         padding: 0;
+         list-style: none;
+         font-size: 1em;
+      }
+      .destination-card ul li {
+         background: rgba(255,255,255,0.7);
+         margin: 0.4em 0;
+         padding: 0.4em 0.7em;
+         border-radius: 6px;
+         color: #2c3e50;
+         font-weight: 500;
+         box-shadow: 0 1px 4px rgba(44,62,80,0.04);
+      }
+      @keyframes fadeInDown {
+         from { opacity: 0; transform: translateY(-40px);}
+         to { opacity: 1; transform: translateY(0);}
+      }
+      @keyframes fadeInUp {
+         from { opacity: 0; transform: translateY(40px);}
+         to { opacity: 1; transform: translateY(0);}
+      }
+      @keyframes popIn {
+         0% { opacity: 0; transform: scale(0.8);}
+         80% { opacity: 1; transform: scale(1.05);}
+         100% { opacity: 1; transform: scale(1);}
+      }
+      /* Responsive */
+      @media (max-width: 600px) {
+         main {
+            padding: 1.2em 0.5em;
+         }
+         .dream-destinations {
+            grid-template-columns: 1fr;
+         }
+      }
+   </style>
+</head>
+<body>
+   <header>
+      <h1>My Travel Webpage</h1>
+      <p>Essential Things to Pack, Itinerary, and Dream Destinations</p>
+   </header>
+   <main>
+      <h1>Packing List</h1>
+      <ul>
+         <li>Clothes</li>
+         <li>Toiletries</li>
+         <li>Electronics
+            <ul>
+               <li>Phone & charger</li>
+               <li>Power bank</li>
+               <li>Travel adapter</li>
+               <li>Headphones/earphones</li>
+               <li>Camera & accessories</li>
+               <li>Laptop/tablet (if needed)</li>
+            </ul>
+         </li>
+         <li>Medications & First Aid
+            <ul>
+               <li>Prescription medicines</li>
+               <li>Pain relievers</li>
+               <li>Band-aids</li>
+               <li>Hand sanitizer</li>
+               <li>Face masks</li>
+            </ul>
+         </li>
+         <li>Personal Care
+            <ul>
+               <li>Toothbrush & toothpaste</li>
+               <li>Soap/shampoo</li>
+               <li>Deodorant</li>
+               <li>Sunscreen</li>
+               <li>Moisturizer</li>
+               <li>Comb/hairbrush</li>
+            </ul>
+         </li>
+         <li>Clothing
+            <ul>
+               <li>Weather-appropriate outfits</li>
+               <li>Comfortable shoes</li>
+               <li>Sleepwear</li>
+               <li>Undergarments</li>
+               <li>Jacket/sweater</li>
+               <li>Raincoat/umbrella</li>
+            </ul>
+         </li>
+         <li>Documents
+            <ul>
+               <li>Passport/ID</li>
+               <li>Travel tickets</li>
+               <li>Hotel reservations</li>
+               <li>Travel insurance</li>
+               <li>Emergency contacts</li>
+            </ul>
+         </li>
+         <li>Money & Cards
+            <ul>
+               <li>Cash (local currency)</li>
+               <li>Credit/debit cards</li>
+               <li>Wallet</li>
+            </ul>
+         </li>
+         <li>Snacks & Water
+            <ul>
+               <li>Reusable water bottle</li>
+               <li>Healthy snacks</li>
+            </ul>
+         </li>
+      </ul>
+      <hr />
+
+      <h1>Travel Itinerary</h1>
+      <ol>
+         <li>
+            <strong>Day 1: Arrival</strong>
+            <ul>
+               <li>Morning: Arrive at destination and check into hotel</li>
+               <li>Late Morning: Freshen up and unpack</li>
+               <li>Lunch: Enjoy a meal at a nearby café</li>
+               <li>Afternoon: Take a leisurely walk to get familiar with the area</li>
+               <li>Evening: Relax at the hotel or visit a local market</li>
+               <li>Night: Rest early to recover from travel</li>
+            </ul>
+         </li>
+         <li>
+            <strong>Day 2: Sightseeing</strong>
+            <ul>
+               <li>Morning: Guided city tour to visit major landmarks</li>
+               <li>Late Morning: Explore a local museum or art gallery</li>
+               <li>Lunch: Try a popular local restaurant or café</li>
+               <li>Afternoon: Visit a famous park or garden</li>
+               <li>Evening: Attend a cultural event or show</li>
+               <li>Night: Stroll through a vibrant neighborhood or market</li>
+            </ul>
+         </li>
+         <li>
+            <strong>Day 3: Leisure Activities</strong>
+            <ul>
+               <li>Morning: Enjoy a relaxing breakfast</li>
+               <li>Late Morning: Participate in an outdoor activity (hiking, biking, or beach)</li>
+               <li>Lunch: Picnic or meal at a scenic spot</li>
+               <li>Afternoon: Shopping or visit local artisan shops</li>
+               <li>Evening: Try a specialty dish at a recommended restaurant</li>
+               <li>Night: Experience local nightlife or attend a music event</li>
+            </ul>
+         </li>
+         <li>
+            <strong>Day 4: Departure</strong>
+            <ul>
+               <li>Morning: Pack up and check out of hotel</li>
+               <li>Late Morning: Last-minute sightseeing or souvenir shopping</li>
+               <li>Lunch: Farewell meal at a favorite spot</li>
+               <li>Afternoon: Head to airport/train station</li>
+               <li>Evening: Travel back home</li>
+            </ul>
+         </li>
+         <li>
+            <strong>Day 5: Get Home</strong>
+            <ul>
+               <li>Morning: Arrive home and unpack</li>
+               <li>Late Morning: Rest and recover from journey</li>
+               <li>Lunch: Home-cooked meal or order in</li>
+               <li>Afternoon: Organize photos and souvenirs</li>
+               <li>Evening: Share travel experiences with friends/family</li>
+               <li>Night: Prepare for return to routine</li>
+            </ul>
+         </li>
+      </ol>
+      <hr />
+
+      <h1>Dream Destinations</h1>
+      <div class="dream-destinations">
+         <div class="destination-card">
+            <h2>Paris</h2>
+            <ul>
+               <li>Visit the Eiffel Tower</li>
+               <li>Explore the Louvre Museum</li>
+               <li>Enjoy a Seine River Cruise</li>
+            </ul>
+         </div>
+         <div class="destination-card">
+            <h2>Tokyo</h2>
+            <ul>
+               <li>Visit the Shibuya Crossing</li>
+               <li>Explore the Senso-ji Temple</li>
+               <li>Enjoy sushi at Tsukiji Market</li>
+            </ul>
+         </div>
+         <div class="destination-card">
+            <h2>New York</h2>
+            <ul>
+               <li>Visit Central Park</li>
+               <li>Explore the Metropolitan Museum of Art</li>
+               <li>See a Broadway show</li>
+            </ul>
+         </div>
+         <div class="destination-card">
+            <h2>Rome</h2>
+            <ul>
+               <li>Visit Vatican Museum</li>
+               <li>Explore the Colosseum</li>
+               <li>Enjoy authentic Italian cuisine</li>
+            </ul>
+         </div>
+         <div class="destination-card">
+            <h3>Cape Town</h3>
+            <ul>
+               <li>Hike Lion's Head for panoramic view</li>
+               <li>Visit Table Mountain</li>
+               <li>Explore the Cape of Good Hope</li>
+            </ul>
+         </div>
+      </div>
+   </main>
+</body>
+</html>

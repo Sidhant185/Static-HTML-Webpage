@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Personal Blog</title>
+    <style>
+        :root {
+            --primary: #3a8fd6;
+            --secondary: #6dd5fa;
+            --accent: #27ae60;
+            --bg-gradient: linear-gradient(120deg, #e0eafc 0%, #f7fbff 100%);
+            --container-bg: #ffffffcc;
+            --shadow: 0 8px 32px rgba(44,62,80,0.13);
+            --border-radius: 22px;
+            --heading: #2c3e50;
+            --text: #333;
+            --muted: #888;
+            --hr: #e1e1e1;
+            --tip-bg: linear-gradient(90deg, #eafaf1 60%, #d0f5e8 100%);
+            --tip-border: #27ae60;
+            --quote-bg: #fffbe6;
+            --quote-border: #f39c12;
+            --gallery-bg: #f0f4f8;
+            --link-gradient: linear-gradient(90deg, #3a8fd6 60%, #6dd5fa 100%);
+            --link-hover: #217dbb;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bgFade 2s ease;
+        }
+        @keyframes bgFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .container {
+            max-width: 900px;
+            margin: 48px auto;
+            background: var(--container-bg);
+            padding: 48px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            animation: fadeInContainer 1.2s cubic-bezier(0.4,0,0.2,1);
+        }
+        @keyframes fadeInContainer {
+            0% { transform: scale(0.95) translateY(40px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        h1, h2, h3 {
+            color: var(--heading);
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 14px;
+            font-size: 2.9rem;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textPop 1.2s cubic-bezier(0.4,0,0.2,1);
+        }
+        @keyframes textPop {
+            0% { letter-spacing: 8px; opacity: 0; }
+            100% { letter-spacing: 1.5px; opacity: 1; }
+        }
+        h2 {
+            margin-top: 36px;
+            font-size: 2rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #27ae60, #3a8fd6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        h3 {
+            margin-top: 28px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+        hr {
+            border: none;
+            border-top: 2px solid var(--hr);
+            margin: 32px auto;
+            width: 60%;
+            opacity: 0.7;
+        }
+        ul {
+            background: var(--gallery-bg);
+            padding: 20px 32px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.05);
+            display: inline-block;
+            text-align: left;
+            animation: fadeInList 1.2s;
+        }
+        @keyframes fadeInList {
+            0% { opacity: 0; transform: translateY(20px);}
+            100% { opacity: 1; transform: translateY(0);}
+        }
+        li {
+            margin-bottom: 12px;
+            font-size: 1.12rem;
+        }
+        img {
+            display: block;
+            margin: 32px auto;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(44,62,80,0.13);
+            width: 370px;
+            height: 230px;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s;
+            animation: imgFade 1.2s;
+        }
+        img:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 8px 32px rgba(44,62,80,0.18);
+        }
+        @keyframes imgFade {
+            0% { opacity: 0; transform: scale(0.95);}
+            100% { opacity: 1; transform: scale(1);}
+        }
+        .links {
+            display: flex;
+            gap: 22px;
+            justify-content: center;
+            margin-top: 32px;
+            flex-wrap: wrap;
+            animation: fadeInLinks 1.2s;
+        }
+        @keyframes fadeInLinks {
+            0% { opacity: 0; transform: translateY(20px);}
+            100% { opacity: 1; transform: translateY(0);}
+        }
+        .links a {
+            background: var(--link-gradient);
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.12rem;
+            box-shadow: 0 2px 10px rgba(52,152,219,0.10);
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            border: none;
+            outline: none;
+        }
+        .links a:hover {
+            background: var(--link-hover);
+            transform: translateY(-2px) scale(1.08);
+            box-shadow: 0 4px 16px rgba(52,152,219,0.15);
+        }
+        .tip {
+            background: var(--tip-bg);
+            border-left: 6px solid var(--tip-border);
+            padding: 20px 32px;
+            margin: 32px auto;
+            border-radius: 12px;
+            font-style: italic;
+            box-shadow: 0 2px 10px rgba(39,174,96,0.09);
+            color: #218c5a;
+            max-width: 600px;
+            animation: fadeInTip 1.2s;
+        }
+        @keyframes fadeInTip {
+            0% { opacity: 0; transform: scale(0.95);}
+            100% { opacity: 1; transform: scale(1);}
+        }
+        .quote {
+            background: var(--quote-bg);
+            border-left: 6px solid var(--quote-border);
+            padding: 18px 32px;
+            margin: 32px auto;
+            border-radius: 12px;
+            font-style: italic;
+            color: #b37d00;
+            font-size: 1.15rem;
+            box-shadow: 0 2px 10px rgba(243,156,18,0.07);
+            max-width: 600px;
+            animation: fadeInQuote 1.2s;
+        }
+        @keyframes fadeInQuote {
+            0% { opacity: 0; transform: scale(0.95);}
+            100% { opacity: 1; transform: scale(1);}
+        }
+        .gallery {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 36px 0;
+            flex-wrap: wrap;
+        }
+        .gallery img {
+            width: 180px;
+            height: 120px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(44,62,80,0.09);
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gallery img:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 8px 32px rgba(44,62,80,0.18);
+        }
+        .author {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            letter-spacing: 0.5px;
+            animation: fadeInAuthor 1.2s;
+        }
+        @keyframes fadeInAuthor {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        p {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 18px auto;
+            line-height: 1.7;
+            font-size: 1.13rem;
+            animation: fadeInPara 1.2s;
+        }
+        @keyframes fadeInPara {
+            0% { opacity: 0; transform: translateY(20px);}
+            100% { opacity: 1; transform: translateY(0);}
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px 6px;
+            }
+            img, .gallery img {
+                width: 98vw;
+                height: auto;
+            }
+            ul {
+                padding: 12px 8vw;
+            }
+            .tip, .quote {
+                padding: 12px 8vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to My Personal Blog!</h1>
+        <hr />
+
+        <h2>My Adventure in the Mountains</h2>
+        <h3>The Journey Begins...</h3>
+        <p>
+            I started my journey early in the morning, excited to explore the beautiful mountains. The fresh air and the sound of birds chirping made it a perfect day for an adventure. With my backpack ready and spirits high, I set off on a trail that promised breathtaking views and unforgettable memories.
+        </p>
+        <div class="quote">
+            “The best view comes after the hardest climb.”
+        </div>
+        <hr />
+
+        <h3>Hiking Essentials</h3>
+        <ul>
+            <li>Sturdy hiking boots</li>
+            <li>Water bottle (at least 2 liters)</li>
+            <li>Trail snacks (nuts, energy bars, fruits)</li>
+            <li>Weather-appropriate clothing</li>
+            <li>Map or GPS device</li>
+            <li>First-aid kit</li>
+            <li>Camera or smartphone</li>
+            <li>Sun protection (hat, sunscreen, sunglasses)</li>
+            <li>Lightweight backpack</li>
+            <li>Portable charger</li>
+            <li>Emergency whistle</li>
+        </ul>
+        <hr />
+
+        <h3>Climbing Higher</h3>
+        <p>
+            As I climbed higher, the view became more breathtaking. The lush greenery and the distant peaks created a picturesque landscape that I couldn't resist capturing in my camera. Every step brought new sights—wildflowers blooming, butterflies fluttering, and the distant sound of a waterfall.
+        </p>
+        <img src="Images/Mountains.jpg" alt="Scenic view of lush green mountains under a clear sky" width="370" height="230">
+
+        <hr />
+
+        <h3>Discovering the Lake</h3>
+        <p>
+            The trail led me through dense pine forests and across gentle streams, each step bringing me closer to the hidden lake. As I approached, the sunlight danced on the water’s surface, creating sparkling ripples. The air was crisp and filled with the scent of wildflowers. I paused to listen to the soothing sounds of nature—birds singing, leaves rustling, and water gently lapping at the shore. It was a perfect spot to rest, reflect, and appreciate the untouched beauty around me.
+        </p>
+        <div class="tip">
+            <strong>Nature Note:</strong> Lakes at higher altitudes are often formed by melting glaciers and are home to unique flora and fauna. Remember to respect the environment and leave no trace!
+        </div>
+        <p>
+            After a few hours of hiking, I reached a serene lake nestled among the mountains. The reflection of the surrounding peaks on the water was mesmerizing. I took a moment to sit by the lake, enjoying the tranquility and the beauty of nature.
+        </p>
+
+        <hr />
+
+        <h3>Wildlife Encounters</h3>
+        <p>
+            Along the way, I was lucky to spot some wildlife—a family of deer grazing quietly, a curious squirrel, and even a majestic eagle soaring above. Observing these creatures in their natural habitat was a humbling experience and reminded me of the importance of preserving these wild spaces.
+        </p>
+        <hr />
+
+        <h3>Sunset and Reflections</h3>
+        <p>
+            As the sun began to set, I made my way back down the trail, feeling grateful for the day's adventure. The mountains had offered me a sense of peace and a reminder of the beauty that exists in the world. The sky was painted in hues of orange and pink, and the cool breeze carried the promise of more adventures to come.
+        </p>
+
+        <div class="tip">
+            <strong>Tip:</strong> Always check the weather forecast before heading out and let someone know your hiking plans for safety!
+        </div>
+
+        <hr />
+
+        <h3>Ready to Explore?</h3>
+        <p>
+            If my story inspired you, why not plan your own adventure? The mountains are waiting, and every journey brings new discoveries. Whether you’re a seasoned hiker or a beginner, nature has something special for everyone.
+        </p>
+        <div class="links">
+            <a href="https://www.makemytrip.com" target="_blank">Book Your Flights</a>
+            <a href="https://www.google.com/maps" target="_blank">Get Map Guide</a>
+            <a href="https://www.booking.com" target="_blank">Find Mountain Stays</a>
+        </div>
+        <div class="author">
+            Written by Sidhant &mdash; <em>Adventure Enthusiast</em>
+        </div>
+    </div>
+</body>
+</html>

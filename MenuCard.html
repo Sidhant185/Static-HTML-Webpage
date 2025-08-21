@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Corner Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8b500 0%, #fceabb 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 650px;
+            margin: 48px auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            padding: 40px 32px;
+        }
+        h1 {
+            text-align: center;
+            color: #e67e22;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-size: 2.3em;
+            font-weight: 700;
+        }
+        p.intro {
+            text-align: center;
+            color: #555;
+            margin-bottom: 32px;
+            font-size: 1.15em;
+        }
+        h2 {
+            color: #27ae60;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 6px;
+            font-size: 1.35em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        ul.menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul.menu li {
+            background: linear-gradient(90deg, #f2f2f2 80%, #ffe5b4 100%);
+            margin-bottom: 18px;
+            border-radius: 10px;
+            padding: 20px 18px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: flex-start;
+            transition: transform 0.15s;
+        }
+        ul.menu li:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 18px rgba(230, 126, 34, 0.12);
+        }
+        ul.menu li .item-name {
+            font-weight: 700;
+            color: #34495e;
+            font-size: 1.15em;
+            margin-bottom: 8px;
+            display: block;
+            min-width: 110px;
+        }
+        ul.menu li .item-desc {
+            color: #666;
+            font-size: 1em;
+            margin: 0;
+            flex: 1;
+        }
+        .menu-icon {
+            width: 38px;
+            height: 38px;
+            margin-right: 18px;
+            border-radius: 50%;
+            background: #ffe5b4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+        .thanks {
+            text-align: center;
+            margin-top: 38px;
+            color: #888;
+            font-size: 1.08em;
+            letter-spacing: 0.5px;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 24px 8px;
+            }
+            ul.menu li {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px 10px;
+            }
+            .menu-icon {
+                margin-bottom: 8px;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome To My Food Corner</h1>
+        <p class="intro">
+            Discover a variety of mouth-watering dishes crafted with passion and the freshest ingredients.<br>
+            We take pride in serving you the best food in town and making every meal a memorable experience!
+        </p>
+        <h2>Our Menu</h2>
+        <ul class="menu">
+            <li>
+                <span class="menu-icon">🍕</span>
+                <span>
+                    <span class="item-name">Pizza</span>
+                    <p class="item-desc">Hand-tossed crust topped with rich tomato sauce, mozzarella cheese, and your choice of fresh veggies or meats. Our pizza is baked to perfection and loved by all!</p>
+                </span>
+            </li>
+            <li>
+                <span class="menu-icon">🍔</span>
+                <span>
+                    <span class="item-name">Burger</span>
+                    <p class="item-desc">Juicy grilled patty served in a soft bun with crisp lettuce, tomato, onions, and our special sauce. A classic favorite for all ages!</p>
+                </span>
+            </li>
+            <li>
+                <span class="menu-icon">🍝</span>
+                <span>
+                    <span class="item-name">Pasta</span>
+                    <p class="item-desc">Delicate pasta tossed in creamy Alfredo or tangy tomato sauce, garnished with herbs and parmesan. Comfort food at its finest.</p>
+                </span>
+            </li>
+            <li>
+                <span class="menu-icon">🥗</span>
+                <span>
+                    <span class="item-name">Salad</span>
+                    <p class="item-desc">A refreshing mix of greens, cherry tomatoes, cucumbers, and olives, dressed with olive oil and lemon. Perfect for a light and healthy meal.</p>
+                </span>
+            </li>
+            <li>
+                <span class="menu-icon">🍣</span>
+                <span>
+                    <span class="item-name">Sushi</span>
+                    <p class="item-desc">Freshly rolled sushi with premium rice, seaweed, and a variety of fillings. Experience authentic flavors in every bite.</p>
+                </span>
+            </li>
+            <li>
+                <span class="menu-icon">🍨</span>
+                <span>
+                    <span class="item-name">Ice Cream</span>
+                    <p class="item-desc">Creamy, smooth ice cream available in classic and seasonal flavors. The perfect treat to end your meal!</p>
+                </span>
+            </li>
+            <li>
+                <span class="menu-icon">🥤</span>
+                <span>
+                    <span class="item-name">Drinks</span>
+                    <p class="item-desc">Choose from a selection of refreshing beverages including fresh juices, sodas, and specialty mocktails to complement your meal.</p>
+                </span>
+            </li>
+        </ul>
+        <div class="thanks">
+            Thank you for visiting My Food Corner.<br>
+            We hope you enjoy our delicious offerings and have a wonderful dining experience!
+        </div>
+    </div>
+</body>
+</html>
